@@ -53,7 +53,7 @@
 
 1. **Disjoint Spatial Partitioning:**
 
-   Spatial feature maps <img src="https://latex.codecogs.com/svg.image?f\in\mathbb{R}^{C\times%20H\times%20W}" align="center"/> are divided into corrupted positions <img src="https://latex.codecogs.com/svg.image?\Omega_m=\{i\mid%20M_i=1\}" align="center"/> and uncorrupted visible tokens <img src="https://latex.codecogs.com/svg.image?\Omega_v=\{i\mid%20M_i=0\}" align="center"/>.
+   Spatial feature maps are divided into corrupted positions and uncorrupted visible tokens.
 
 2. **Asymmetric Disjoint Cross-Attention:**
 
@@ -75,11 +75,9 @@
 
 4. **Bilateral Facial Symmetry Constraint:**
 
-   A self-supervised symmetry loss directly penalizes horizontal asymmetry in the SCADO attention map:
+   A self-supervised symmetry loss directly penalizes horizontal asymmetry in the SCADO attention map.
 
-   <p align="center">
-     <img src="https://latex.codecogs.com/svg.image?\mathcal{L}_{\text{sym}}=\sum_i\left\|A_i-A_{\text{mirror}(i)}\right\|^2" alt="Symmetry Loss Equation"/>
-   </p>
+
 
 ---
 
@@ -93,10 +91,7 @@ The complete training objective combines generative diffusion, structural constr
 
 Where:
 
-- **Reconstruction Loss (<img src="https://latex.codecogs.com/svg.image?\mathcal{L}_{\text{recon}}" align="center"/>):** Composite error consisting of DDPM noise prediction MSE and image-space L1 loss:
-  <p align="center">
-    <img src="https://latex.codecogs.com/svg.image?\mathcal{L}_{\text{recon}}=\|\epsilon-\epsilon_\theta(x_t,t)\|^2&plus;\|x_0-\hat{x}_0\|_1" alt="Recon Loss Equation"/>
-  </p>
-- **Symmetry Loss (<img src="https://latex.codecogs.com/svg.image?\mathcal{L}_{\text{sym}}" align="center"/>):** Direct horizontal mirror penalty computed over SCADO cross-attention weights.
-- **Perceptual Loss (<img src="https://latex.codecogs.com/svg.image?\mathcal{L}_{\text{perceptual}}" align="center"/>):** Multi-scale feature matching loss across frozen VGG-16 layers (`relu1_2`, `relu2_2`, `relu3_3`, `relu4_3`).
-- **Adversarial Loss (<img src="https://latex.codecogs.com/svg.image?\mathcal{L}_{\text{adv}}" align="center"/>):** Hinge adversarial loss via a multi-scale PatchGAN discriminator enforcing high-frequency edge sharpness.
+- **Reconstruction Loss:** Composite error consisting of DDPM noise prediction MSE and image-space L1 loss:
+- **Symmetry Loss:** Direct horizontal mirror penalty computed over SCADO cross-attention weights.
+- **Perceptual Loss:** Multi-scale feature matching loss across frozen VGG-16 layers (`relu1_2`, `relu2_2`, `relu3_3`, `relu4_3`).
+- **Adversarial Loss:** Hinge adversarial loss via a multi-scale PatchGAN discriminator enforcing high-frequency edge sharpness.
